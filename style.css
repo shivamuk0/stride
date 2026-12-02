@@ -1,0 +1,90 @@
+/* All colors are variables, so you can re-theme the whole app from here */
+:root {
+  --orange: #ff7a18; --pink: #ee0979; --purple: #7b2ff7;
+  --green: #12c48b; --blue: #2d9cff; --amber: #ffb020;
+  --bg1: #fff4ea; --bg2: #f1ebff; --card: #ffffff; --text: #231942; --muted: #7a7494;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg1: #1a1033; --bg2: #0f0a1f; --card: #261a47; --text: #f4f0ff; --muted: #a79fc4; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--text); min-height: 100vh;
+  background: linear-gradient(160deg, var(--bg1), var(--bg2)) fixed;
+  font: 15px/1.45 "Poppins", system-ui, sans-serif;
+}
+main { max-width: 480px; margin: 0 auto; padding: 20px 16px 40px; }
+
+header { margin-bottom: 14px; }
+.logo {
+  font-size: 34px; font-weight: 800; letter-spacing: -1px; width: fit-content;
+  background: linear-gradient(90deg, var(--orange), var(--pink), var(--purple));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tagline { color: var(--muted); font-size: 13px; }
+
+.settings { display: flex; gap: 10px; margin-bottom: 14px; }
+.settings label { flex: 1; font-size: 12px; font-weight: 600; color: var(--muted); }
+input, select {
+  display: block; width: 100%; margin-top: 4px; padding: 11px 14px; font: inherit; font-size: 15px;
+  color: var(--text); background: var(--card); border: 2px solid transparent; border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(123, 47, 247, .10);
+}
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* Hero card */
+.hero {
+  text-align: center; color: #fff; padding: 26px 16px 22px; border-radius: 26px; margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--orange), var(--pink) 55%, var(--purple));
+  box-shadow: 0 14px 30px rgba(238, 9, 121, .30);
+}
+.hero-label { font-size: 13px; font-weight: 600; opacity: .9; }
+.big { font-size: 84px; font-weight: 800; line-height: 1.05; letter-spacing: -3px; }
+.unit { font-size: 22px; font-weight: 600; margin-left: 6px; opacity: .9; }
+.pill:empty { display: none; }
+.pill { display: inline-block; margin-top: 8px; padding: 3px 12px; border-radius: 20px; font-size: 12px; background: rgba(255,255,255,.25); }
+
+/* Stat tiles */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.tile { border-radius: 18px; padding: 12px 10px; color: #fff; }
+.tile span { display: block; font-size: 11px; font-weight: 600; opacity: .95; }
+.tile b { display: block; font-size: 22px; font-weight: 800; margin-top: 2px; }
+.tile.steps { background: linear-gradient(135deg, var(--blue), #5b6dff); box-shadow: 0 8px 18px rgba(45,156,255,.30); }
+.tile.time  { background: linear-gradient(135deg, var(--green), #0fa3a3); box-shadow: 0 8px 18px rgba(18,196,139,.30); }
+.tile.pace  { background: linear-gradient(135deg, var(--amber), var(--orange)); box-shadow: 0 8px 18px rgba(255,176,32,.35); }
+
+/* Buttons */
+.controls { display: flex; gap: 10px; }
+.controls button {
+  flex: 1; padding: 15px 8px; border: 0; border-radius: 16px; color: #fff; cursor: pointer;
+  font: inherit; font-size: 16px; font-weight: 700; transition: transform .1s;
+}
+.controls button:active { transform: scale(.96); }
+.b-start  { background: linear-gradient(135deg, #1fd98f, var(--green)); box-shadow: 0 8px 18px rgba(18,196,139,.35); }
+.b-pause  { background: linear-gradient(135deg, var(--amber), var(--orange)); }
+.b-finish { background: linear-gradient(135deg, var(--pink), var(--purple)); }
+.link { width: 100%; margin-top: 8px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+
+h2 { font-size: 18px; margin: 26px 0 10px; }
+
+/* Activity cards */
+.card {
+  background: var(--card); border-radius: 20px; padding: 14px; margin-bottom: 12px;
+  border-left: 6px solid var(--orange); box-shadow: 0 6px 18px rgba(123, 47, 247, .10);
+}
+.card.walk { border-left-color: var(--green); }
+.act-top { display: flex; align-items: center; gap: 12px; }
+.ico { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 22px;
+  background: linear-gradient(135deg, var(--orange), var(--pink)); }
+.card.walk .ico { background: linear-gradient(135deg, var(--green), var(--blue)); }
+.act-info { flex: 1; }
+.act-info b { font-size: 20px; font-weight: 800; display: block; line-height: 1.2; }
+.act-info small { color: var(--muted); font-size: 12px; }
+.del { border: 0; background: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 6px 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.chip.t { background: rgba(18,196,139,.18); color: #0b8f67; }
+.chip.s { background: rgba(45,156,255,.18); color: #1670c2; }
+.chip.p { background: rgba(255,176,32,.25); color: #b36b00; }
+svg { width: 100%; margin-top: 10px; border-radius: 14px; background: linear-gradient(135deg, rgba(255,122,24,.10), rgba(123,47,247,.12)); }
+.empty { text-align: center; color: var(--muted); padding: 24px 0; }

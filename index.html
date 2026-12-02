@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stride</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="logo">Stride</div>
+      <div class="tagline">Run. Track. Repeat.</div>
+    </header>
+
+    <!-- Settings: stride length is estimated from height -->
+    <div class="settings">
+      <label>Height (cm)<input id="height" type="number" value="170"></label>
+      <label>Activity
+        <select id="type"><option value="run">🏃 Run</option><option value="walk">🚶 Walk</option></select>
+      </label>
+    </div>
+
+    <!-- Hero: the main number -->
+    <section class="hero">
+      <div class="hero-label">Distance</div>
+      <div><span id="dist" class="big">0.00</span><span class="unit">km</span></div>
+      <div id="status" class="pill"></div>
+    </section>
+
+    <!-- Three colored stat tiles -->
+    <section class="stats">
+      <div class="tile steps"><span>👟 Steps</span><b id="steps">0</b></div>
+      <div class="tile time"><span>⏱ Time</span><b id="time">0:00</b></div>
+      <div class="tile pace"><span>⚡ Pace /km</span><b id="pace">-</b></div>
+    </section>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="start" class="b-start">Start</button>
+      <button id="pause" class="b-pause">Pause</button>
+      <button id="finish" class="b-finish">Finish</button>
+    </div>
+    <button id="addSteps" class="link">+10 steps (for testing on laptop)</button>
+
+    <h2>Your activities</h2>
+    <div id="list"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
